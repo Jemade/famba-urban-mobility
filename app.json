@@ -1,25 +1,33 @@
 {
   "expo": {
-    "name": "famba",
-    "slug": "famba",
+    "name": "Famba",
+    "slug": "famba-passenger",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "scheme": "famba",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#111111",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.devhunt.famba"
     },
     "android": {
+      "package": "com.devhunt.famba",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#111111"
       },
-      "predictiveBackGestureEnabled": false
+      "edgeToEdgeEnabled": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 220, "resizeMode": "contain", "backgroundColor": "#111111" }],
+      "expo-web-browser",
+      "expo-secure-store",
+      "expo-font"
+    ]
   }
 }
