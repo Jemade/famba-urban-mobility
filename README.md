@@ -26,7 +26,7 @@ JavaScript, styling and images to the `preview` channel. Installed APKs check fo
 opened or brought back to the screen, download it and restart into it.
 
 - Needs a repo secret named `EXPO_TOKEN` (GitHub → Settings → Secrets and variables → Actions).
-- Publish by hand: `eas update --channel preview --message "what changed"`.
+- Publish by hand: `eas update --channel preview --environment preview --message "what changed"`.
 - Changes to native parts (new native libraries, app icon, splash, package name, permissions, `version` in app.json)
   still need a new APK: `eas build -p android --profile preview`.
 

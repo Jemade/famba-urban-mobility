@@ -23,4 +23,4 @@ jobs:
       - name: Publish update
         env:
           MSG: ${{ github.event.head_commit.message || 'Manual update' }}
-        run: eas update --channel preview --message "$MSG" --non-interactive
+        run: eas update --channel preview --environment preview --message "$MSG" --non-interactive
