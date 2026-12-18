@@ -1,0 +1,26 @@
+name: Publish app update
+
+# Every push to main publishes an over-the-air update to installed preview builds.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Publish update
+        env:
+          MSG: ${{ github.event.head_commit.message || 'Manual update' }}
+        run: eas update --channel preview --message "$MSG" --non-interactive

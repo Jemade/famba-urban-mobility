@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Text, View } from 'react-native';
+import { AppState, Text, View } from 'react-native';
+import * as Updates from 'expo-updates';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -76,7 +77,28 @@ function Root() {
   );
 }
 
+// Pull the newest published update whenever the app opens or comes back to the foreground,
+// then restart into it, so changes pushed to main reach phones within seconds.
+function useLiveUpdates() {
+  useEffect(() => {
+    if (__DEV__ || !Updates.isEnabled) return;
+    let busy = false;
+    const check = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const r = await Updates.checkForUpdateAsync();
+        if (r.isAvailable) { await Updates.fetchUpdateAsync(); await Updates.reloadAsync(); }
+      } catch {} finally { busy = false; }
+    };
+    check();
+    const sub = AppState.addEventListener('change', st => { if (st === 'active') check(); });
+    return () => sub.remove();
+  }, []);
+}
+
 export default function App() {
+  useLiveUpdates();
   return (
     <SafeAreaProvider>
       <StoreProvider>

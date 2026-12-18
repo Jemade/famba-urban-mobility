@@ -42,6 +42,12 @@
         "projectId": "bd09541e-e00e-4d71-a0a5-e7aef0bb0b78"
       }
     },
-    "owner": "jemade"
+    "owner": "jemade",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/bd09541e-e00e-4d71-a0a5-e7aef0bb0b78"
+    }
   }
 }

@@ -20,6 +20,16 @@ Sign in (Google or guest) · Home (next bus countdown, balance) · Routes & fare
 4. When it finishes (about 10–15 min), open the link on your phone and install the APK
    (allow "Install unknown apps" for your browser if Android asks).
 
+## Instant updates (no reinstall)
+The app uses EAS Update. Every push to `main` runs `.github/workflows/eas-update.yml`, which publishes the new
+JavaScript, styling and images to the `preview` channel. Installed APKs check for an update every time the app is
+opened or brought back to the screen, download it and restart into it.
+
+- Needs a repo secret named `EXPO_TOKEN` (GitHub → Settings → Secrets and variables → Actions).
+- Publish by hand: `eas update --channel preview --message "what changed"`.
+- Changes to native parts (new native libraries, app icon, splash, package name, permissions, `version` in app.json)
+  still need a new APK: `eas build -p android --profile preview`.
+
 ## Turn on Google sign-in
 1. https://console.cloud.google.com → create a project → APIs & Services → OAuth consent screen (External, add your email as a test user).
 2. Credentials → Create OAuth client ID:
